@@ -1,44 +1,40 @@
-# Top Chart - Open Sports Data Standard
+# TopChart - Open Sports Data Standard
 
 [![License: CC0](https://img.shields.io/badge/License-CC0-green.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 
-## What This Is
+Open standard for sports data that lets federations publish results in a unified format while keeping 100% control of their systems.
 
-An **open standard** for sports data that lets federations publish results in a unified format while keeping 100% control of their systems.
+**Not a proprietary platform.** Just infrastructure.
 
-**Not a proprietary platform.** Just a standard everyone can use freely.
+---
 
 ## The Problem
 
 Sports data is fragmented across Europe:
+
 - CYSAF publishes PDFs (sailing)
 - CMF publishes Excel (motorsports)
+- Football federations publish via custom APIs
 - Small clubs: HTML or nothing
-- No federation wants to replace their system
-- Data silos prevent aggregation
+- **No federation wants to replace their existing system**
+- Data silos prevent aggregation and network effects
 
 ## The Solution
 
-**Open Standard Model:**
+Federation keeps their system + publishes to open standard = data becomes interoperable.
 
 ```
-Federation keeps their system
-        ↓
-Publishes results to standard (REST API, JSON, CSV)
-        ↓
-TopChart aggregates (optional premium layer)
-        ↓
-Athletes see unified data across competitions
+Your system          Open Standard       TopChart (optional)
+    ↓                     ↓                      ↓
+Keep control     +  publish results  +  beautiful UI
 ```
 
-## Core Concept
+## Core Model
 
-### Event-Centric Data Model
+### Event-Centric Data
 
-Simple, universal format:
-
+**Event Metadata:**
 ```json
-EVENT METADATA:
 {
   "event_id": "uuid",
   "event_name": "CYSAF Championship 2025",
@@ -47,8 +43,10 @@ EVENT METADATA:
   "sport": "sailing",
   "federation": "CYSAF"
 }
+```
 
-FLAT RESULTS TABLE (one row = one athlete):
+**Results (flat table):**
+```json
 [
   {
     "event_id": "...",
@@ -61,102 +59,100 @@ FLAT RESULTS TABLE (one row = one athlete):
 ]
 ```
 
+Simple. Universal. Interoperable.
+
+---
+
 ## How to Use
 
 ### For Federations
 
-1. Define your data in the standard format
-2. Publish via REST API, JSON files, or CSV
-3. Optionally: Subscribe to TopChart premium features
+1. Publish your results in this format
+2. Share via API, JSON, CSV, or webhook
+3. Optional: Use TopChart premium features for beautiful UI
 
-No switching costs. No vendor lock-in.
+**Zero switching costs. Zero vendor lock-in.**
 
 ### For Developers
 
 ```python
-# Python example
-from topchart import publish_results
+# Python
+from sportchart import publish_results
+federation.publish(event_data, results)
 
-federation = TopChartPublisher(federation_id="cysaf")
-federation.publish_event(event_data)
-```
+# JavaScript
+import { TopChartPublisher } from '@sportchart/sdk';
+await publisher.publish(event, results);
 
-```javascript
-// JavaScript example
-import { TopChartPublisher } from '@topchart/sdk';
-
-const federation = new TopChartPublisher('cysaf');
-await federation.publishEvent(eventData);
-```
-
-```go
-// Go example
+# Go
 import "github.com/sportchart/publish"
-
-federation := publish.NewPublisher("cysaf")
-federation.PublishEvent(eventData)
+publisher.PublishEvent(event, results)
 ```
+
+---
 
 ## Key Features
 
-✅ **Open Standard (CC0)** - Use freely, no lock-in
-✅ **Federation-Friendly** - Keep your system, just publish to standard
-✅ **Interoperable** - Plug into any aggregator (TopChart or others)
-✅ **Simple** - Event-centric, flat results, no complexity
-✅ **Network Effects** - More federations = more valuable data
+✅ **Open (CC0)** - Use freely, forever
+✅ **Federation-Friendly** - Keep your system, just publish
+✅ **Interoperable** - Works with any aggregator
+✅ **Simple** - Event + flat results = entire model
+✅ **Network Effects** - More data = exponentially more valuable
+
+---
 
 ## Architecture
 
-### Layer 1: Open Standard (This Repository)
+**Layer 1: Open Standard** (this repo)
 - JSON Schema specification
 - REST API specification
 - Data model definition
 - Publishing guidelines
 
-### Layer 2: Reference Implementations
+**Layer 2: Reference Implementations**
 - Python library
 - JavaScript SDK
 - Go package
 
-### Layer 3: Optional Aggregator (TopChart)
+**Layer 3: Optional Aggregator** (TopChart)
 - Beautiful UI for results
 - Cross-federation analytics
-- Sponsorship integration
 - Premium features
 
-**Important:** Standard works WITHOUT Layer 3. TopChart is optional.
+**Standard works WITHOUT Layer 3.**
 
-## Real-World Analogy
-
-- **RSS** = open standard (everyone publishes)
-- **Google Reader** = aggregator (showed RSS beautifully)
-- **TopChart** = optional aggregator for sports data
-
-RSS worked without Google Reader. So does this standard.
+---
 
 ## Licensing
 
-```
-Standard specification: CC0 (Public Domain)
-Reference implementations: MIT (fork freely)
-```
+| Component | License | Why |
+|---|---|---|
+| Standard spec | CC0 | Everyone uses freely |
+| Reference code | MIT | Fork and improve |
+| Implementations | MIT | No strings attached |
+| Data | CC0 | Public domain |
+| Docs | CC-BY-4.0 | Attribution only |
 
-## For Federations Adopting the Standard
+---
+
+## For Federations Adopting This
 
 ### Getting Started
 
-1. **Read the specification** (in `/spec/`)
-2. **Choose implementation** (Python, JS, or Go)
-3. **Publish your first event**
-4. **Optional: Use TopChart** for premium features
+1. Read the specification (in `/spec/`)
+2. Choose implementation (Python/JS/Go)
+3. Publish your first event
+4. Optional: Use TopChart for premium UI
 
 ### Benefits
 
-✅ Official results (ground truth data from spotters if needed)
+✅ Official results (ground truth from spotters if needed)
 ✅ Beautiful display (optional TopChart premium)
 ✅ Cross-federation visibility
-✅ Athlete tracking across events
+✅ Athlete tracking across competitions
 ✅ Analytics and insights
+
+---
 
 ## Examples
 
@@ -165,6 +161,8 @@ See `/examples/` for:
 - API request/response
 - Federation setup guide
 - Integration patterns
+
+---
 
 ## Contributing
 
@@ -176,10 +174,12 @@ Submit issues or pull requests for:
 - Use cases
 - Implementation bugs
 
+---
+
 ## Contact
 
 **Project Lead:** Aleksandr Fediaev
-**LinkedIn:** linkedin.com/in/artiman
+linkedin.com/in/artiman
 
 ---
 
